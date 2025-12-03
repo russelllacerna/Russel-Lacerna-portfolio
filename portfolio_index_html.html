@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Russel — Web Portfolio</title>
+  <link rel="stylesheet" href="portfolio_styles.css">
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <div class="brand">Russel<span class="muted">.portfolio</span></div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      
+    </nav>
+     <button id="darkToggle" class="dark-toggle">🌙</button>
+
+
+  </div>
+</header>
+
+
+<main class="container">
+  <section class="hero">
+    <div>
+      <div class="card">
+        <h1>Hi, I'm Russel 👋</h1>
+        <p class="muted">A third-year IT student passionate about learning web development and creating simple, user-friendly websites</p>
+        <div class="stack mt-16">
+          <a class="btn" href="#projects">See my work</a>
+          <a class="outline" href="#contact">Get in touch</a>
+        </div>
+      </div>
+
+
+      <section id="about" class="mt-20">
+        <div class="card">
+          <h2>About me</h2>
+          <p class="muted">Hi! I’m Russel, a third-year IT student who loves creating things on the web. I enjoy working on websites, learning new tools, and slowly leveling up my coding skills.
+I’m still exploring where I fit best in tech, but right now I’m really into front-end development and anything that lets me build something cool and useful.</p>
+          <div class="stack mt-10">
+            <span class="muted">Skills:</span>
+            <div class="stack">
+              <span class="pill">HTML</span>
+              <span class="pill">CSS</span>
+              <span class="pill">JavaScript</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+
+    <aside>
+      <div class="card profile-card">
+        <img class="profile-photo" src="Russel picture.png" alt="Russel">
+        <div class="profile-text">
+          <div class="profile-name">Russel</div>
+          <div class="muted">Student Web Developer<br>
+          Building skills one project at a time</div>
+        </div>
+        <div class="stack mt-8">
+          <a class="outline" href="#contact">Hire me</a>
+          <a class="outline" href="#projects">Projects</a>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+
+  <section id="projects" class="mt-28">
+    <h2>Selected projects</h2>
+    <p class="muted">Click a project to open details.</p>
+
+
+    <div class="projects mt-12">
+      <article class="card" onclick="openModal(1)">
+        <div class="project-thumb">
+            <img src="Calendar.png" alt="Project 1 Screenshot">
+        </div>
+        <h3>Project One</h3>
+        <p class="muted">A custom calendar project where my birthday image is placed on the date of my birthday. Each date has a hover effect, and clicking opens a modal with more details. The calendar also includes sections for personal events, holidays, and important dates.
+        </p>
+      </article>
+
+
+      <article class="card" onclick="openModal(2)">
+        <div class="project-thumb">
+          <img src="Multiplication.png" alt="Project 1 Screenshot">
+        </div>
+        <h3>Project Two</h3>
+        <p class="muted">A simple multiplication table for numbers 1–5, created using basic HTML.</p>
+      </article>
+
+
+      <article class="card" onclick="openModal(3)">
+        <div class="project-thumb">
+          <img src="StudentEnrollment.png" alt="Project 1 Screenshot">
+        </div>
+        <h3>Project Three</h3>
+        <p class="muted">A student enrollment form built for the web, designed to collect student information required for enrollment.</p>
+      </article>
+    </div>
+  </section>
+
+
+  <section id="contact" class="mt-28">
+    <h2>Contact</h2>
+    <div class="card mt-10">
+      <form id="contactForm" onsubmit="return handleSubmit(event)">
+        <label>Your Name
+          <input id="name" required>
+        </label>
+        <label>Email
+          <input id="email" type="email" required>
+        </label>
+        <label>Message
+          <textarea id="message" rows="4" required></textarea>
+        </label>
+        <div class="stack">
+          <button class="btn" type="submit">Send message</button>
+          <div id="status" class="muted"></div>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+
+<div id="modalBackdrop" class="modal-backdrop">
+  <div class="modal">
+    <button class="close-btn" onclick="closeModal()">Close</button>
+    <h3 id="modalTitle"></h3>
+    <p id="modalDesc" class="muted"></p>
+    <div id="modalLinks" class="stack mt-12"></div>
+  </div>
+</div>
+
+
+<footer>
+  <div class="container muted">© <span id="year"></span> Russel — Built with HTML, CSS & JS</div>
+</footer>
+
+
+<script src="portfolio_scripts.js"></script>
+
+</body>
+</html>
